@@ -6,7 +6,7 @@
  * - Safe asset handling when platform build is in general releases
  * - Client platform detection and personalized download highlights
  * - Interactive preview tabs with verified real application screenshots
- * - Server TUI suite walkthrough (mieru-admin)
+ * - Server TUI suite walkthrough (avari-server-gate)
  * - Accessible mobile navigation drawer and FAQ accordion
  * - Clipboard copy helpers
  */
@@ -83,7 +83,7 @@ const i18n = {
     "hero.captionSplit": "Сплит-туннелирование: режимы Include/Exclude, маски доменов и переключатель Bypass LAN.",
     "hero.captionDragons": "Тема DragonGate: изумрудный нефрит и золотое драконье кольцо вокруг сферы состояния.",
     "hero.captionAndroid": "Android-клиент: статус VPN, подключение в один тап и список профилей с приоритетом серверов.",
-    "hero.captionServer": "Консоль mieru-admin: дашборд состояния служб и портов прямо в терминале.",
+    "hero.captionServer": "Консоль avari-server-gate: дашборд состояния служб и портов прямо в терминале.",
 
     // Protocols
     "protocols.tag": "Анти-DPI Арсенал",
@@ -124,7 +124,7 @@ const i18n = {
 
     // Server
     "server.tag": "Серверный стек",
-    "server.title": "Менеджер mieru-admin: всё в одном бинарнике",
+    "server.title": "Менеджер avari-server-gate: всё в одном бинарнике",
     "server.subtitle": "Никаких сложных зависимостей и хрупких скриптов. Статический Go-бинарник устанавливает systemd службу, разворачивает стек протоколов и предоставляет интерактивный TUI прямо в SSH-терминале.",
     "server.serverTitle": "Быстрая установка сервера (Ubuntu / Debian):",
     "server.wizardTitle": "5-шаговый мастер с проверкой diff",
@@ -194,7 +194,7 @@ const i18n = {
     "downloads.serverGroupBadge": "Linux Service & TUI CLI",
     "downloads.serverQuickTitle": "Быстрый запуск на сервере (SSH):",
     "downloads.serverQuickDesc": "Автоматически настроит systemd, валидирует порты и выведет QR-код для моментального импорта в клиент.",
-    "downloads.learnMoreServer": "Подробнее о возможностях mieru-admin →",
+    "downloads.learnMoreServer": "Подробнее о возможностях avari-server-gate →",
 
     // Statuses
     "status.ready": "Готово",
@@ -237,13 +237,13 @@ const i18n = {
     "faq.q4": "Зачем при установке на macOS нужен пароль администратора?",
     "faq.a4": "Операционные системы не позволяют непривилегированным программам создавать виртуальные сетевые адаптеры (TUN) и менять системные маршруты. Для этого AvariGate один раз устанавливает легковесный системный демон mieru-helper в launchd через стандартный диалог macOS. Сам GUI-клиент работает от обычного пользователя и общается с демоном через локальный Unix-сокет.",
     "faq.q5": "Могу ли я развернуть сервер на собственном VPS?",
-    "faq.a5": "Да, именно для этого создан mieru-admin! Достаточно арендовать любой виртуальный сервер на Ubuntu 24.04 LTS или Debian 13, скачать архив утилиты и выполнить «sudo ./mieru-admin setup». Пошаговый мастер проведёт вас через настройку за пару минут, проверит diff конфига и покажет QR-код для моментального подключения с телефона или ноутбука.",
+    "faq.a5": "Да, именно для этого создан avari-server-gate! Достаточно арендовать любой виртуальный сервер на Ubuntu 24.04 LTS или Debian 13, скачать архив утилиты и выполнить «sudo ./avari-server-gate setup». Пошаговый мастер проведёт вас через настройку за пару минут, проверит diff конфига и покажет QR-код для моментального подключения с телефона или ноутбука.",
     "faq.q6": "Поддерживается ли Windows и когда ожидать версию для iOS?",
     "faq.a6": "Для Windows доступен официальный 64-битный NSIS-установщик со службой AvariGateHelper, защитой от утечек DNS и автоматическим переключением профилей. Для iOS подготовлен архитектурный план на базе NetworkExtension API — релиз запланирован следующим этапом. Следите за обновлениями в GitHub Releases!",
 
     // CTA
     "cta.title": "Готовы вернуть себе свободный интернет?",
-    "cta.subtitle": "Скачайте AvariGate прямо сейчас или разверните собственный сервер mieru-admin за пару минут.",
+    "cta.subtitle": "Скачайте AvariGate прямо сейчас или разверните собственный сервер avari-server-gate за пару минут.",
 
     // Footer
     "footer.desc": "Мультипротокольный клиент и серверный стек для устойчивой связи в условиях сетевых ограничений.",
@@ -317,7 +317,7 @@ const i18n = {
     "hero.captionSplit": "Split tunneling: Include/Exclude modes, domain wildcards, and Bypass LAN switch.",
     "hero.captionDragons": "DragonGate theme: emerald jade with a golden dragon ring encircling the status sphere.",
     "hero.captionAndroid": "Android client: VPN status, one-tap connect, and the prioritized server profile list.",
-    "hero.captionServer": "mieru-admin TUI: service and port dashboard directly inside your SSH terminal.",
+    "hero.captionServer": "avari-server-gate TUI: service and port dashboard directly inside your SSH terminal.",
 
     // Protocols
     "protocols.tag": "Anti-DPI Arsenal",
@@ -358,7 +358,7 @@ const i18n = {
 
     // Server
     "server.tag": "Server Suite",
-    "server.title": "mieru-admin Manager: All-in-One Binary",
+    "server.title": "avari-server-gate Manager: All-in-One Binary",
     "server.subtitle": "No fragile scripts or dependency hell. A static Go binary installs the systemd unit, provisions protocol engines, and provides an interactive TUI in your SSH session.",
     "server.serverTitle": "Quick server installation (Ubuntu / Debian):",
     "server.wizardTitle": "5-Step Wizard with Diff Review",
@@ -428,7 +428,7 @@ const i18n = {
     "downloads.serverGroupBadge": "Linux Service & TUI CLI",
     "downloads.serverQuickTitle": "Quick start on the server (SSH):",
     "downloads.serverQuickDesc": "Configures systemd automatically, validates ports, and prints a QR code for instant client import.",
-    "downloads.learnMoreServer": "Learn more about mieru-admin →",
+    "downloads.learnMoreServer": "Learn more about avari-server-gate →",
 
     // Statuses
     "status.ready": "Ready",
@@ -471,13 +471,13 @@ const i18n = {
     "faq.q4": "Why does macOS require an administrator password upon first launch?",
     "faq.a4": "Operating systems restrict standard unprivileged applications from creating virtual network adapters (TUN) and altering routing tables. AvariGate installs a minimal launchd daemon (mieru-helper) once via the standard macOS authorization dialog. The UI continues to run under your standard user account, communicating with the helper via a local Unix socket.",
     "faq.q5": "Can I deploy the server on my own VPS?",
-    "faq.a5": "Yes, that is the exact purpose of mieru-admin. Rent any virtual private server running Ubuntu 24.04 LTS or Debian 13, download the archive, and run «sudo ./mieru-admin setup». The step-by-step wizard configures the stack in minutes and prints an ASCII QR code for instant client onboarding.",
+    "faq.a5": "Yes, that is the exact purpose of avari-server-gate. Rent any virtual private server running Ubuntu 24.04 LTS or Debian 13, download the archive, and run «sudo ./avari-server-gate setup». The step-by-step wizard configures the stack in minutes and prints an ASCII QR code for instant client onboarding.",
     "faq.q6": "Is Windows supported and when can we expect the iOS version?",
     "faq.a6": "An official 64-bit NSIS installer is available for Windows with the AvariGateHelper service, DNS leak prevention, and automatic failover. For iOS, a NetworkExtension architectural roadmap is finalized — stay tuned for updates on GitHub!",
 
     // CTA
     "cta.title": "Ready to reclaim an open internet?",
-    "cta.subtitle": "Download AvariGate today or set up your own mieru-admin server in just a few minutes.",
+    "cta.subtitle": "Download AvariGate today or set up your own avari-server-gate server in just a few minutes.",
 
     // Footer
     "footer.desc": "Multi-protocol censorship-resistant VPN client and server stack.",
@@ -748,8 +748,8 @@ const previewScreens = {
   server: {
     ru: "./assets/screenshots/server-tui-dashboard.png",
     en: "./assets/screenshots/server-tui-dashboard.png",
-    titleRu: "mieru-admin TUI (Linux Server)",
-    titleEn: "mieru-admin TUI (Linux Server)",
+    titleRu: "avari-server-gate TUI (Linux Server)",
+    titleEn: "avari-server-gate TUI (Linux Server)",
     captionKey: "hero.captionServer"
   }
 };
@@ -986,7 +986,7 @@ function updateThemeDisplay(themeId) {
 }
 
 // ==========================================================================
-// 6. Server TUI Screens & Tabs (mieru-admin)
+// 6. Server TUI Screens & Tabs (avari-server-gate)
 // ==========================================================================
 
 const serverTuiData = {
@@ -1036,7 +1036,7 @@ function switchServerTui(tuiKey) {
   });
 
   const tuiCaption = document.getElementById("tui-caption");
-  const altText = currentLang === "en" ? "mieru-admin TUI screen" : "Экран консоли mieru-admin";
+  const altText = currentLang === "en" ? "avari-server-gate TUI screen" : "Экран консоли avari-server-gate";
 
   if (tuiCrossfader) {
     tuiCrossfader.set(data.src, altText);
@@ -1147,7 +1147,7 @@ async function fetchLatestRelease() {
     }
     updateVersionElements();
 
-    // Linux Server tar.gz (AvariGate-admin)
+    // Linux Server tar.gz (avari-server-gate)
     const serverAsset = assets.find((a) => a.name.includes("admin-linux") && a.name.endsWith(".tar.gz"));
     if (serverAsset) {
       const btnServer = document.getElementById("btn-download-server");
@@ -1159,7 +1159,7 @@ async function fetchLatestRelease() {
 
       const quickCode = document.getElementById("quick-cmd-code");
       if (quickCode) {
-        quickCode.textContent = `curl -fsSL -O ${serverAsset.browser_download_url} && tar -xzf ${serverAsset.name} && sudo ./mieru-admin setup`;
+        quickCode.textContent = `curl -fsSL -O ${serverAsset.browser_download_url} && tar -xzf ${serverAsset.name} && sudo ./avari-server-gate setup`;
       }
     }
 
@@ -1440,7 +1440,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tuiFront = document.getElementById("tui-preview-img");
   const tuiBack = document.getElementById("tui-preview-img-next");
   if (tuiFront && tuiBack) {
-    tuiCrossfader = createCrossfader(tuiFront, tuiBack, "mieru-admin TUI");
+    tuiCrossfader = createCrossfader(tuiFront, tuiBack, "avari-server-gate TUI");
   }
 
   // Apply initial language & version labels
@@ -1585,7 +1585,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (copyQuickCmd) {
     copyQuickCmd.addEventListener("click", () => {
       const codeEl = document.getElementById("quick-cmd-code");
-      const cmd = codeEl ? codeEl.textContent : "curl -fsSL -O https://github.com/OstKost/avari-gate/releases/download/v1.1.5/AvariGate-admin-linux-amd64.tar.gz && tar -xzf AvariGate-admin-linux-amd64.tar.gz && sudo ./mieru-admin setup";
+      const cmd = codeEl ? codeEl.textContent : "curl -fsSL -O https://github.com/OstKost/avari-gate/releases/download/v1.1.5/avari-server-gate-linux-amd64.tar.gz && tar -xzf avari-server-gate-linux-amd64.tar.gz && sudo ./avari-server-gate setup";
       const successMsg = currentLang === "en" ? "Copied!" : "Скопировано!";
       copyToClipboard(cmd, copyQuickCmd, successMsg);
     });
