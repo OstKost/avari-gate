@@ -6,7 +6,6 @@
  * - Safe asset handling when platform build is in general releases
  * - Client platform detection and personalized download highlights
  * - Interactive preview tabs with verified real application screenshots
- * - Server TUI suite walkthrough (avari-server-gate)
  * - Accessible mobile navigation drawer and FAQ accordion
  * - Clipboard copy helpers
  */
@@ -15,8 +14,8 @@
 // 1. Dynamic Release & Version State
 // ==========================================================================
 
-let currentVersion = "v1.1.5";
-let checksumVersion = "v1.1.5";
+let currentVersion = "v1.2.1";
+let checksumVersion = "v1.2.1";
 let hasAndroidDirectAsset = false;
 let currentLang = "ru";
 
@@ -27,7 +26,7 @@ let currentLang = "ru";
 const i18n = {
   ru: {
     // Meta & Common
-    "meta.title": "AvariGate — Клиент и сервер для устойчивого к блокировкам интернета",
+    "meta.title": "AvariGate — мультиплатформенный VPN-клиент",
     "common.skipToContent": "Перейти к основному содержимому",
     "common.copy": "Копировать",
     "common.copied": "Скопировано!",
@@ -47,7 +46,7 @@ const i18n = {
     "aria.serverUsers": "Экспорт профилей с QR-кодом в терминале",
     "aria.serverInstall": "Вендоринг и проверка SHA-256",
     "aria.serverDashboard": "Дашборд состояния служб",
-    "meta.description": "Мультиплатформенный клиент и серверный стек с поддержкой Mieru, Hysteria 2 и AmneziaWG. Защита от блокировок по протоколам, умный failover, раздельное туннелирование и нулевые привилегии интерфейса.",
+    "meta.description": "Мультиплатформенный VPN-клиент с поддержкой Mieru, Hysteria 2, AmneziaWG, WireGuard и VLESS. Умный failover, раздельное туннелирование и нулевые привилегии интерфейса.",
 
     // Nav
     "nav.protocols": "Протоколы",
@@ -77,13 +76,11 @@ const i18n = {
     "hero.tabSplit": "Сплит-туннель",
     "hero.tabDragons": "DragonGate",
     "hero.tabAndroid": "Android",
-    "hero.tabServer": "Сервер TUI",
     "hero.captionConnected": "Главный экран: статус защищённого туннеля, таймер сессии и мгновенное управление соединением.",
     "hero.captionProfiles": "Список профилей: приоритет обхода нод, индикация протоколов Mieru, Hysteria 2 и AmneziaWG.",
     "hero.captionSplit": "Сплит-туннелирование: режимы Include/Exclude, маски доменов и переключатель Bypass LAN.",
     "hero.captionDragons": "Тема DragonGate: изумрудный нефрит и золотое драконье кольцо вокруг сферы состояния.",
     "hero.captionAndroid": "Android-клиент: статус VPN, подключение в один тап и список профилей с приоритетом серверов.",
-    "hero.captionServer": "Консоль avari-server-gate: дашборд состояния служб и портов прямо в терминале.",
 
     // Protocols
     "protocols.tag": "Анти-DPI Арсенал",
@@ -108,7 +105,7 @@ const i18n = {
     // Features
     "features.tag": "Инженерия & Безопасность",
     "features.title": "Создан для непрерывной связи и строгой изоляции",
-    "features.subtitle": "Каждый уровень клиента и сервера спроектирован с упором на стабильность соединения и нулевое доверие к привилегиям графического интерфейса.",
+    "features.subtitle": "Каждый компонент клиента спроектирован с упором на стабильность соединения и ограничение привилегий.",
     "features.failoverTitle": "Интеллектуальный Failover",
     "features.failoverDesc": "При сбое ноды клиент выполняет до 3 циклов проверки резервных профилей с паузами 15 секунд и подключается к первому доступному серверу.",
     "features.splitTitle": "Раздельное туннелирование",
@@ -118,33 +115,9 @@ const i18n = {
     "features.privilegeTitle": "Разделение привилегий",
     "features.privilegeDesc": "Интерфейс работает без прав администратора. Сетевые маршруты и адаптер TUN настраиваются демоном mieru-helper через локальный сокет с правами 0600.",
     "features.qrTitle": "Мгновенный QR-импорт",
-    "features.qrDesc": "Серверный TUI генерирует ASCII QR-код прямо в вашем SSH-терминале. Сканируйте его встроенным сканером CameraX + ZXing в Android-клиенте за 1 секунду.",
+    "features.qrDesc": "Сканируйте QR-код профиля встроенным сканером Android-клиента, чтобы импортировать настройки подключения.",
     "features.cleanupTitle": "Чистое завершение сессий",
     "features.cleanupDesc": "Никаких потерь интернет-соединения после закрытия: при отключении клиент корректно останавливает ядро и восстанавливает системные DNS и таблицу маршрутов.",
-
-    // Server
-    "server.tag": "Серверный стек",
-    "server.title": "Менеджер avari-server-gate: всё в одном бинарнике",
-    "server.subtitle": "Никаких сложных зависимостей и хрупких скриптов. Статический Go-бинарник устанавливает systemd службу, разворачивает стек протоколов и предоставляет интерактивный TUI прямо в SSH-терминале.",
-    "server.serverTitle": "Быстрая установка сервера (Ubuntu / Debian):",
-    "server.wizardTitle": "5-шаговый мастер с проверкой diff",
-    "server.wizardDesc": "Мастер настройки валидирует конфиг до применения. На 5-м шаге вы видите точный unified diff. При ошибке службы система автоматически откатывается на предыдущую ревизию.",
-    "server.qrExportTitle": "Экспорт профилей с QR в терминале",
-    "server.qrExportDesc": "Создавайте пользователей Mieru, Hysteria 2 и AmneziaWG в TUI. Конфигурация выводится в формате hy2://, wireguard .conf и в виде чистого ASCII QR прямо в окно терминала.",
-    "server.securityTitle": "Вендоринг и проверка SHA-256",
-    "server.securityDesc": "Скрипты установки AmneziaWG встроены в бинарник через //go:embed и проверяются по криптографическому SHA-256 хэшу перед запуском, устраняя сетевые риски.",
-    "server.apiTitle": "Дашборд состояния и REST API",
-    "server.apiDesc": "Мониторинг портов и служб в реальном времени. Встроенный loopback REST API (доступен только локально через Bearer-токен) позволяет автоматизировать управление нодой.",
-    "server.tuiWizard": "Мастер",
-    "server.tuiDash": "Дашборд",
-    "server.tuiUsers": "Пользователи",
-    "server.tuiInstall": "Установка",
-    "server.tuiHysteria": "Hysteria 2",
-    "server.captionWizard": "Пошаговый мастер настройки: автоматический выбор портов, протоколов и валидация перед сохранением.",
-    "server.captionDash": "Консоль дашборда: состояние демонов Mieru, Hysteria 2 и AmneziaWG, статистика соединений.",
-    "server.captionUsers": "Управление пользователями: генерация паролей, экспорт профилей и моментальный вывод ASCII QR-кода в терминале.",
-    "server.captionInstall": "Установка компонентов: вендоринг скриптов AWG с проверкой контрольной суммы SHA-256.",
-    "server.captionHysteria": "Настройка Hysteria 2: управление параметрами QUIC Salamander, генерация TLS-сертификатов.",
 
     // Themes
     "themes.tag": "Кастомизация",
@@ -165,7 +138,6 @@ const i18n = {
     "downloads.windowsBadge": "Windows 10 / 11",
     "downloads.windowsTarget": "Windows 10 / 11 (64-bit)",
     "downloads.androidBadge": "Android 8.0+",
-    "downloads.serverBadge": "Linux Server",
     "downloads.linuxDesktopBadge": "Linux Desktop",
     "downloads.downloadDmgAvari": "Скачать .DMG (macOS)",
     "downloads.downloadExeWindows": "Скачать .EXE (Windows)",
@@ -176,12 +148,11 @@ const i18n = {
     "downloads.windowsNote": "NSIS-установщик со службой AvariGateHelper",
     "downloads.androidNote": "ARM64 и x86_64 сборка с системным VpnService",
     "downloads.androidFileNote": "Сборка в GitHub Releases",
-    "downloads.serverNote": "Включает TUI, REST API daemon и systemd unit",
     "downloads.linuxPackagesNote": "Стабильные сборки desktop для Linux",
     "downloads.linuxPackagesTitle": "Пакеты Linux GUI",
     "downloads.statusMacos": "Релизные .DMG с ad-hoc подписью и launchd-демоном.",
     "downloads.statusAndroid": "Подтверждено туннелирование TCP Mieru и WireGuard/AWG.",
-    "downloads.statusLinux": "Принят под systemd, безопасный вендоринг AWG.",
+    "downloads.statusLinux": "Пакеты GUI-клиента для Ubuntu, Debian и Arch Linux.",
     "downloads.statusWindows": "Официальный 64-битный NSIS-установщик со службой AvariGateHelper, защитой от DNS-утечек и автообновлением.",
     "downloads.statusIos": "Архитектурный план NetworkExtension подготовлен, реализация запланирована после Windows.",
     "downloads.platformStatusTitle": "Честный статус платформ и архитектур:",
@@ -189,12 +160,6 @@ const i18n = {
     "downloads.clientTitle": "Клиентские приложения",
     "downloads.clientSubtitle": "Полнофункциональные графические клиенты для персональных устройств",
     "downloads.clientBadge": "Desktop & Mobile GUI",
-    "downloads.serverGroupTitle": "Серверный стек",
-    "downloads.serverGroupSubtitle": "Статический бинарник для развёртывания узлов Mieru, Hysteria 2 и AmneziaWG",
-    "downloads.serverGroupBadge": "Linux Service & TUI CLI",
-    "downloads.serverQuickTitle": "Быстрый запуск на сервере (SSH):",
-    "downloads.serverQuickDesc": "Автоматически настроит systemd, валидирует порты и выведет QR-код для моментального импорта в клиент.",
-    "downloads.learnMoreServer": "Подробнее о возможностях avari-server-gate →",
 
     // Statuses
     "status.ready": "Готово",
@@ -232,21 +197,21 @@ const i18n = {
     "faq.a1": "Стандартные протоколы OpenVPN и базовый WireGuard имеют фиксированные сигнатуры рукопожатия, которые мгновенно распознаются DPI-системами (ТСПУ, GFW) и блокируются. Mieru маскирует трафик под случайный шум и не отвечает на активные зонды цензора, Hysteria 2 использует модифицированный QUIC Salamander с компенсацией потерь, а AmneziaWG рандомизирует заголовки (Jc, S1–S4, H1–H4), делая пакеты неотличимыми от произвольного шифрованного трафика.",
     "faq.q2": "Какие темы оформления доступны в AvariGate?",
     "faq.a2": "В клиенте AvariGate встроены темы оформления: AvariGate (фирменная кибер-космическая тема с неоновой бирюзовой сферой частиц), DragonGate (императорский изумрудный нефрит с золотым драконом), CorsairGate и KawaiiGate. Вы можете переключать их в любой момент в настройках приложения без перезапуска соединения.",
-    "faq.q3": "Собирает ли клиент или сервер аналитику и логи?",
-    "faq.a3": "Нет. Приложение и сервер не содержат телеметрии, трекеров и аналитики. Исходный код открыт на GitHub в публичном репозитории OstKost/avari-gate, где вы можете самостоятельно убедиться в чистоте кода.",
+    "faq.q3": "Собирает ли приложение телеметрию и аналитику?",
+    "faq.a3": "Нет фоновой телеметрии и трекеров. Отправка диагностического отчёта доступна только по явному согласию пользователя.",
     "faq.q4": "Зачем при установке на macOS нужен пароль администратора?",
     "faq.a4": "Операционные системы не позволяют непривилегированным программам создавать виртуальные сетевые адаптеры (TUN) и менять системные маршруты. Для этого AvariGate один раз устанавливает легковесный системный демон mieru-helper в launchd через стандартный диалог macOS. Сам GUI-клиент работает от обычного пользователя и общается с демоном через локальный Unix-сокет.",
-    "faq.q5": "Могу ли я развернуть сервер на собственном VPS?",
-    "faq.a5": "Да, именно для этого создан avari-server-gate! Достаточно арендовать любой виртуальный сервер на Ubuntu 24.04 LTS или Debian 13, скачать архив утилиты и выполнить «sudo ./avari-server-gate setup». Пошаговый мастер проведёт вас через настройку за пару минут, проверит diff конфига и покажет QR-код для моментального подключения с телефона или ноутбука.",
+    "faq.q5": "Как добавить профиль своего VPN-сервера?",
+    "faq.a5": "Импортируйте ссылку подключения, QR-код или конфигурационный файл на странице профилей. AvariGate поддерживает Mieru, Hysteria 2, AmneziaWG, WireGuard и VLESS.",
     "faq.q6": "Поддерживается ли Windows и когда ожидать версию для iOS?",
     "faq.a6": "Для Windows доступен официальный 64-битный NSIS-установщик со службой AvariGateHelper, защитой от утечек DNS и автоматическим переключением профилей. Для iOS подготовлен архитектурный план на базе NetworkExtension API — релиз запланирован следующим этапом. Следите за обновлениями в GitHub Releases!",
 
     // CTA
     "cta.title": "Готовы вернуть себе свободный интернет?",
-    "cta.subtitle": "Скачайте AvariGate прямо сейчас или разверните собственный сервер avari-server-gate за пару минут.",
+    "cta.subtitle": "Скачайте AvariGate для macOS, Windows, Android или Linux.",
 
     // Footer
-    "footer.desc": "Мультипротокольный клиент и серверный стек для устойчивой связи в условиях сетевых ограничений.",
+    "footer.desc": "Мультиплатформенный VPN-клиент для устойчивой связи в условиях сетевых ограничений.",
     "footer.license": "Лицензия:",
     "footer.colNav": "Навигация",
     "footer.colResources": "Ресурсы",
@@ -261,7 +226,7 @@ const i18n = {
 
   en: {
     // Meta & Common
-    "meta.title": "AvariGate — Censorship-Resistant VPN Client & Server Stack",
+    "meta.title": "AvariGate — Multi-Platform VPN Client",
     "common.skipToContent": "Skip to main content",
     "common.copy": "Copy",
     "common.copied": "Copied!",
@@ -281,7 +246,7 @@ const i18n = {
     "aria.serverUsers": "Profile export with terminal QR codes",
     "aria.serverInstall": "Vendoring and SHA-256 validation",
     "aria.serverDashboard": "Service dashboard",
-    "meta.description": "Multi-platform client and server stack supporting Mieru, Hysteria 2 and AmneziaWG. Protocol-level censorship resistance, smart failover, split tunneling and zero-privilege UI.",
+    "meta.description": "Multi-platform VPN client supporting Mieru, Hysteria 2, AmneziaWG, WireGuard, and VLESS, with smart failover, split tunneling, and a zero-privilege interface.",
 
     // Nav
     "nav.protocols": "Protocols",
@@ -311,13 +276,11 @@ const i18n = {
     "hero.tabSplit": "Split Tunnel",
     "hero.tabDragons": "DragonGate",
     "hero.tabAndroid": "Android",
-    "hero.tabServer": "Server TUI",
     "hero.captionConnected": "Main screen: live tunnel status, session uptime counter, and instant connection toggle.",
     "hero.captionProfiles": "Profiles screen: priority order, protocol badges for Mieru, Hysteria 2, and AmneziaWG.",
     "hero.captionSplit": "Split tunneling: Include/Exclude modes, domain wildcards, and Bypass LAN switch.",
     "hero.captionDragons": "DragonGate theme: emerald jade with a golden dragon ring encircling the status sphere.",
     "hero.captionAndroid": "Android client: VPN status, one-tap connect, and the prioritized server profile list.",
-    "hero.captionServer": "avari-server-gate TUI: service and port dashboard directly inside your SSH terminal.",
 
     // Protocols
     "protocols.tag": "Anti-DPI Arsenal",
@@ -342,7 +305,7 @@ const i18n = {
     // Features
     "features.tag": "Engineering & Security",
     "features.title": "Engineered for Unbroken Uptime and Strict Privilege Isolation",
-    "features.subtitle": "Every layer of the client and server stack is designed with resilience and zero interface privilege exposure in mind.",
+    "features.subtitle": "Every client component is designed for resilient connections and limited interface privileges.",
     "features.failoverTitle": "Intelligent Failover",
     "features.failoverDesc": "When a node fails, the client executes up to 3 passes across backup profiles with 15-second pauses, switching to the first responsive server automatically.",
     "features.splitTitle": "Split Tunneling",
@@ -352,33 +315,9 @@ const i18n = {
     "features.privilegeTitle": "Privilege Separation",
     "features.privilegeDesc": "UI runs as a standard unprivileged user. Network routes and TUN devices are managed by mieru-helper via a local socket with 0600 file permissions.",
     "features.qrTitle": "Instant QR Import",
-    "features.qrDesc": "The server TUI prints an ASCII QR code directly into your SSH terminal. Scan it with the CameraX + ZXing scanner in Android in under 1 second.",
+    "features.qrDesc": "Scan a profile QR code with the Android app’s built-in scanner to import your connection settings.",
     "features.cleanupTitle": "Clean Session Cleanup",
     "features.cleanupDesc": "No disconnected network traps after closing the app: upon disconnect, the client stops the core and cleanly restores system DNS and routing tables.",
-
-    // Server
-    "server.tag": "Server Suite",
-    "server.title": "avari-server-gate Manager: All-in-One Binary",
-    "server.subtitle": "No fragile scripts or dependency hell. A static Go binary installs the systemd unit, provisions protocol engines, and provides an interactive TUI in your SSH session.",
-    "server.serverTitle": "Quick server installation (Ubuntu / Debian):",
-    "server.wizardTitle": "5-Step Wizard with Diff Review",
-    "server.wizardDesc": "The setup wizard validates configuration before applying. Step 5 displays an exact unified diff. Automatic rollback occurs if the service check fails.",
-    "server.qrExportTitle": "Profile Export with Terminal QR",
-    "server.qrExportDesc": "Create Mieru, Hysteria 2, and AmneziaWG credentials in the TUI. Exports hy2:// URLs, WireGuard .conf files, and clean ASCII QR codes directly to the terminal.",
-    "server.securityTitle": "Vendoring & SHA-256 Validation",
-    "server.securityDesc": "AmneziaWG setup scripts are vendored via //go:embed and checked against cryptographic SHA-256 digests before root execution, eliminating remote download risks.",
-    "server.apiTitle": "Dashboard & Loopback REST API",
-    "server.apiDesc": "Real-time daemon and port monitoring. The built-in loopback REST API (accessible locally with a Bearer token) enables automated node operations.",
-    "server.tuiWizard": "Wizard",
-    "server.tuiDash": "Dashboard",
-    "server.tuiUsers": "Users",
-    "server.tuiInstall": "Install",
-    "server.tuiHysteria": "Hysteria 2",
-    "server.captionWizard": "Interactive setup wizard: automated port suggestions, protocol selection, and diff validation before commit.",
-    "server.captionDash": "Service dashboard: live status of Mieru, Hysteria 2, and AmneziaWG daemons and port bindings.",
-    "server.captionUsers": "User manager: create credentials, export configuration, and render terminal ASCII QR codes.",
-    "server.captionInstall": "Component provisioning: vendored AWG installation scripts verified with cryptographic SHA-256 digests.",
-    "server.captionHysteria": "Hysteria 2 configuration: customize QUIC Salamander ports, certificates, and bandwidth controls.",
 
     // Themes
     "themes.tag": "Customization",
@@ -399,7 +338,6 @@ const i18n = {
     "downloads.windowsBadge": "Windows 10 / 11",
     "downloads.windowsTarget": "Windows 10 / 11 (64-bit)",
     "downloads.androidBadge": "Android 8.0+",
-    "downloads.serverBadge": "Linux Server",
     "downloads.linuxDesktopBadge": "Linux Desktop",
     "downloads.downloadDmgAvari": "Download .DMG (macOS)",
     "downloads.downloadExeWindows": "Download .EXE (Windows)",
@@ -410,12 +348,11 @@ const i18n = {
     "downloads.windowsNote": "NSIS installer with AvariGateHelper system service",
     "downloads.androidNote": "ARM64 & x86_64 build using native Android VpnService",
     "downloads.androidFileNote": "Release in GitHub Releases",
-    "downloads.serverNote": "Includes TUI, local REST API daemon, and systemd unit",
     "downloads.linuxPackagesNote": "Stable desktop builds for Linux distributions",
     "downloads.linuxPackagesTitle": "Linux GUI Packages",
     "downloads.statusMacos": "Release .DMG with ad-hoc signature and launchd helper.",
     "downloads.statusAndroid": "TCP Mieru and WireGuard/AWG tunneling confirmed.",
-    "downloads.statusLinux": "Accepted under systemd; AWG installer is vendored and SHA-256 verified.",
+    "downloads.statusLinux": "GUI packages for Ubuntu, Debian, and Arch Linux.",
     "downloads.statusWindows": "Official 64-bit NSIS installer with AvariGateHelper service, DNS leak protection and auto-updates.",
     "downloads.statusIos": "NetworkExtension architecture plan is ready; implementation is scheduled after Windows.",
     "downloads.platformStatusTitle": "Honest Platform & Architecture Status:",
@@ -423,12 +360,6 @@ const i18n = {
     "downloads.clientTitle": "Client Applications",
     "downloads.clientSubtitle": "Full-featured graphical clients for personal devices",
     "downloads.clientBadge": "Desktop & Mobile GUI",
-    "downloads.serverGroupTitle": "Server Stack",
-    "downloads.serverGroupSubtitle": "Static binary for deploying Mieru, Hysteria 2, and AmneziaWG nodes",
-    "downloads.serverGroupBadge": "Linux Service & TUI CLI",
-    "downloads.serverQuickTitle": "Quick start on the server (SSH):",
-    "downloads.serverQuickDesc": "Configures systemd automatically, validates ports, and prints a QR code for instant client import.",
-    "downloads.learnMoreServer": "Learn more about avari-server-gate →",
 
     // Statuses
     "status.ready": "Ready",
@@ -466,21 +397,21 @@ const i18n = {
     "faq.a1": "Standard OpenVPN and plain WireGuard have identifiable handshake signatures that are detected and throttled by modern DPI systems (such as TSPU and GFW). Mieru masks data as random noise and ignores hostile probes, Hysteria 2 utilizes loss-resistant QUIC Salamander, and AmneziaWG randomizes header magic bytes (Jc, S1–S4, H1–H4), rendering packets indistinguishable from arbitrary encrypted traffic.",
     "faq.q2": "What visual themes are included in AvariGate?",
     "faq.a2": "AvariGate includes several built-in themes: AvariGate (signature cosmic cyber aesthetic with electric cyan particle sphere), DragonGate (imperial emerald jade and ancient golden dragon), CorsairGate, and KawaiiGate. You can switch between them anytime in settings without restarting the connection.",
-    "faq.q3": "Does the client or server collect telemetry or analytics?",
-    "faq.a3": "No. The application and server do not contain any telemetry, trackers, or analytical logging. The source code is publicly accessible on GitHub in the OstKost/avari-gate repository for independent verification.",
+    "faq.q3": "Does the app collect telemetry or analytics?",
+    "faq.a3": "There is no background telemetry or tracking. Diagnostic reports are sent only with the user’s explicit consent.",
     "faq.q4": "Why does macOS require an administrator password upon first launch?",
     "faq.a4": "Operating systems restrict standard unprivileged applications from creating virtual network adapters (TUN) and altering routing tables. AvariGate installs a minimal launchd daemon (mieru-helper) once via the standard macOS authorization dialog. The UI continues to run under your standard user account, communicating with the helper via a local Unix socket.",
-    "faq.q5": "Can I deploy the server on my own VPS?",
-    "faq.a5": "Yes, that is the exact purpose of avari-server-gate. Rent any virtual private server running Ubuntu 24.04 LTS or Debian 13, download the archive, and run «sudo ./avari-server-gate setup». The step-by-step wizard configures the stack in minutes and prints an ASCII QR code for instant client onboarding.",
+    "faq.q5": "How do I add my own VPN server profile?",
+    "faq.a5": "Import a connection link, QR code, or configuration file from the Profiles screen. AvariGate supports Mieru, Hysteria 2, AmneziaWG, WireGuard, and VLESS.",
     "faq.q6": "Is Windows supported and when can we expect the iOS version?",
     "faq.a6": "An official 64-bit NSIS installer is available for Windows with the AvariGateHelper service, DNS leak prevention, and automatic failover. For iOS, a NetworkExtension architectural roadmap is finalized — stay tuned for updates on GitHub!",
 
     // CTA
     "cta.title": "Ready to reclaim an open internet?",
-    "cta.subtitle": "Download AvariGate today or set up your own avari-server-gate server in just a few minutes.",
+    "cta.subtitle": "Download AvariGate for macOS, Windows, Android, or Linux.",
 
     // Footer
-    "footer.desc": "Multi-protocol censorship-resistant VPN client and server stack.",
+    "footer.desc": "Multi-platform VPN client for resilient connectivity.",
     "footer.license": "License:",
     "footer.colNav": "Navigation",
     "footer.colResources": "Resources",
@@ -536,8 +467,8 @@ function updateVersionElements() {
   const shaScope = document.getElementById("sha256-scope");
   if (shaScope) {
     shaScope.textContent = currentLang === "en"
-      ? `These checksums apply to ${checksumVersion}; they are updated manually with the next release.`
-      : `Хэши относятся к релизу ${checksumVersion}; обновляются вручную вместе со следующим релизом.`;
+      ? `These checksums apply to ${checksumVersion}.`
+      : `Хэши относятся к релизу ${checksumVersion}.`;
   }
 
   // Update Android button label based on asset availability
@@ -630,7 +561,7 @@ function setLanguage(lang) {
 // 4. Hero Preview Screens (Real Application Screenshots Only)
 // ==========================================================================
 
-// Smooth two-layer crossfade shared by hero preview and server TUI viewers.
+// Smooth two-layer crossfade for the hero preview.
 // Avoids layout jumps: both layers are absolutely positioned in a fixed
 // aspect-ratio container, only opacity changes.
 function createCrossfader(frontEl, backEl, fallbackAlt) {
@@ -744,13 +675,6 @@ const previewScreens = {
     titleRu: "AvariGate Android",
     titleEn: "AvariGate Android Client",
     captionKey: "hero.captionAndroid"
-  },
-  server: {
-    ru: "./assets/screenshots/server-tui-dashboard.png",
-    en: "./assets/screenshots/server-tui-dashboard.png",
-    titleRu: "avari-server-gate TUI (Linux Server)",
-    titleEn: "avari-server-gate TUI (Linux Server)",
-    captionKey: "hero.captionServer"
   }
 };
 
@@ -986,108 +910,6 @@ function updateThemeDisplay(themeId) {
 }
 
 // ==========================================================================
-// 6. Server TUI Screens & Tabs (avari-server-gate)
-// ==========================================================================
-
-const serverTuiData = {
-  wizard: {
-    src: "./assets/screenshots/server-tui-wizard.png",
-    captionKey: "server.captionWizard"
-  },
-  dashboard: {
-    src: "./assets/screenshots/server-tui-dashboard.png",
-    captionKey: "server.captionDash"
-  },
-  users: {
-    src: "./assets/screenshots/server-tui-users.png",
-    captionKey: "server.captionUsers"
-  },
-  install: {
-    src: "./assets/screenshots/server-tui-install.png",
-    captionKey: "server.captionInstall"
-  },
-  hysteria: {
-    src: "./assets/screenshots/server-tui-hysteria.png",
-    captionKey: "server.captionHysteria"
-  }
-};
-
-let tuiCrossfader = null;
-let activeTuiKey = "wizard";
-
-function switchServerTui(tuiKey) {
-  const data = serverTuiData[tuiKey];
-  if (!data) return;
-  activeTuiKey = tuiKey;
-
-  const tabs = document.querySelectorAll(".tui-tab");
-  tabs.forEach((t) => {
-    const isTarget = t.getAttribute("data-tui") === tuiKey;
-    t.classList.toggle("active", isTarget);
-    t.setAttribute("aria-selected", isTarget ? "true" : "false");
-    t.setAttribute("tabindex", isTarget ? "0" : "-1");
-  });
-
-  const points = document.querySelectorAll(".server-point[data-point-target]");
-  points.forEach((p) => {
-    const isTarget = p.getAttribute("data-point-target") === tuiKey;
-    p.classList.toggle("active", isTarget);
-    p.setAttribute("aria-current", isTarget ? "true" : "false");
-  });
-
-  const tuiCaption = document.getElementById("tui-caption");
-  const altText = currentLang === "en" ? "avari-server-gate TUI screen" : "Экран консоли avari-server-gate";
-
-  if (tuiCrossfader) {
-    tuiCrossfader.set(data.src, altText);
-  } else {
-    const tuiImg = document.getElementById("tui-screen-img");
-    if (tuiImg) tuiImg.src = data.src;
-  }
-
-  if (tuiCaption && i18n[currentLang] && i18n[currentLang][data.captionKey]) {
-    tuiCaption.innerHTML = i18n[currentLang][data.captionKey];
-  }
-}
-
-function initServerTuiTabs() {
-  const tabs = Array.from(document.querySelectorAll(".tui-tab"));
-  tabs.forEach((tab, index) => {
-    tab.setAttribute("tabindex", tab.classList.contains("active") ? "0" : "-1");
-    tab.addEventListener("click", () => {
-      const tuiKey = tab.getAttribute("data-tui");
-      switchServerTui(tuiKey);
-    });
-    tab.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
-      e.preventDefault();
-      let next = index;
-      if (e.key === "ArrowRight") next = (index + 1) % tabs.length;
-      if (e.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
-      if (e.key === "Home") next = 0;
-      if (e.key === "End") next = tabs.length - 1;
-      tabs[next].focus();
-      switchServerTui(tabs[next].getAttribute("data-tui"));
-    });
-  });
-
-  const points = document.querySelectorAll(".server-point[data-point-target]");
-  points.forEach((pt) => {
-    pt.addEventListener("click", () => {
-      const target = pt.getAttribute("data-point-target");
-      switchServerTui(target);
-    });
-    pt.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        const target = pt.getAttribute("data-point-target");
-        switchServerTui(target);
-      }
-    });
-  });
-}
-
-// ==========================================================================
 // 7. Dynamic GitHub Latest Releases with Fallback
 // ==========================================================================
 
@@ -1147,21 +969,30 @@ async function fetchLatestRelease() {
     }
     updateVersionElements();
 
-    // Linux Server tar.gz (avari-server-gate)
-    const serverAsset = assets.find((a) => a.name.includes("admin-linux") && a.name.endsWith(".tar.gz"));
-    if (serverAsset) {
-      const btnServer = document.getElementById("btn-download-server");
-      const nameServer = document.getElementById("file-server-name");
-      const sizeServer = document.getElementById("file-server-size");
-      if (btnServer) btnServer.href = serverAsset.browser_download_url;
-      if (nameServer) nameServer.textContent = serverAsset.name;
-      if (sizeServer) sizeServer.textContent = formatBytes(serverAsset.size);
-
-      const quickCode = document.getElementById("quick-cmd-code");
-      if (quickCode) {
-        quickCode.textContent = `curl -fsSL -O ${serverAsset.browser_download_url} && tar -xzf ${serverAsset.name} && sudo ./avari-server-gate setup`;
-      }
+    // Retain links to the last known package when a release omits that format.
+    const linuxAssets = [
+      ["ubuntu", "_amd64_ubuntu.deb"],
+      ["debian", "_amd64_debian.deb"],
+      ["arch", "-x86_64.pkg.tar.zst"],
+    ];
+    for (const [platform, suffix] of linuxAssets) {
+      const asset = assets.find((a) => a.name.startsWith("AvariGate") && a.name.endsWith(suffix));
+      if (!asset) continue;
+      const button = document.getElementById(`btn-download-${platform}`);
+      if (button) button.href = asset.browser_download_url;
+      const name = document.getElementById(`file-${platform}-name`);
+      if (name) name.textContent = asset.name;
     }
+
+    const checksums = assets.find((a) => a.name === "SHA256SUMS");
+    const checksumsLink = document.getElementById("btn-download-checksums");
+    if (checksums && checksumsLink && data.tag_name) {
+      checksumVersion = data.tag_name;
+      checksumsLink.href = checksums.browser_download_url;
+      updateVersionElements();
+    }
+    const changelog = document.getElementById("changelog-v1-5-0");
+    if (changelog && data.tag_name === "v1.5.0") changelog.hidden = false;
 
     // Windows Setup EXE (AvariGate x64)
     const winAsset = assets.find((a) => a.name.includes("AvariGate") && a.name.endsWith(".exe"));
@@ -1437,12 +1268,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (previewFront && previewBack) {
     previewCrossfader = createCrossfader(previewFront, previewBack, "AvariGate Desktop");
   }
-  const tuiFront = document.getElementById("tui-preview-img");
-  const tuiBack = document.getElementById("tui-preview-img-next");
-  if (tuiFront && tuiBack) {
-    tuiCrossfader = createCrossfader(tuiFront, tuiBack, "avari-server-gate TUI");
-  }
-
   // Apply initial language & version labels
   setLanguage(currentLang);
 
@@ -1531,7 +1356,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Initialize Server TUI tabs
+  // Initialize the desktop screenshot gallery
   initScreenshotGalleries();
 
   // FAQ Accordion
@@ -1580,18 +1405,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Quick Command Copy Button
-  const copyQuickCmd = document.getElementById("copy-quick-cmd");
-  if (copyQuickCmd) {
-    copyQuickCmd.addEventListener("click", () => {
-      const codeEl = document.getElementById("quick-cmd-code");
-      const cmd = codeEl ? codeEl.textContent : "curl -fsSL -O https://github.com/OstKost/avari-gate/releases/download/v1.1.5/avari-server-gate-linux-amd64.tar.gz && tar -xzf avari-server-gate-linux-amd64.tar.gz && sudo ./avari-server-gate setup";
-      const successMsg = currentLang === "en" ? "Copied!" : "Скопировано!";
-      copyToClipboard(cmd, copyQuickCmd, successMsg);
-    });
-  }
-
-  // Generic data-copy-target buttons (server quick start)
+  // Generic data-copy-target buttons
   document.querySelectorAll("[data-copy-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.getAttribute("data-copy-target"));
@@ -1615,7 +1429,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function initScreenshotGalleries() {
   const desktop = ['connected','profiles','splittunnel'].map(key => ({key, ...previewScreens[key], label: `hero.tab${{connected:'Connected',profiles:'Profiles',splittunnel:'Split'}[key]}`}));
-  const server = Object.entries(serverTuiData).map(([key,data]) => ({key,ru:data.src,en:data.src,captionKey:data.captionKey,label:`server.tui${{wizard:'Wizard',dashboard:'Dash',users:'Users',install:'Install',hysteria:'Hysteria'}[key]}`}));
   const dialog = document.createElement('dialog');
   dialog.className='screenshot-dialog';
   dialog.innerHTML='<button class="gallery-close" aria-label="Close / Закрыть">×</button><img alt=""><p></p>';
@@ -1623,33 +1436,27 @@ function initScreenshotGalleries() {
   dialog.querySelector('button').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   const refresh=[];
-  function mount(root, groups, syncPoints=false) {
-    root.innerHTML='<div class="gallery-categories"></div><button class="gallery-stage" type="button"><img class="gallery-main" alt=""><span class="gallery-zoom">↗</span></button><div class="gallery-description"><div><strong></strong><p></p></div><div class="gallery-controls"><button data-step="-1" aria-label="Previous / Назад">←</button><span></span><button data-step="1" aria-label="Next / Вперёд">→</button></div></div><div class="gallery-thumbnails" role="tablist"></div>';
+  function mount(root) {
+    root.innerHTML='<button class="gallery-stage" type="button"><img class="gallery-main" alt=""><span class="gallery-zoom">↗</span></button><div class="gallery-description"><div><strong></strong><p></p></div><div class="gallery-controls"><button data-step="-1" aria-label="Previous / Назад">←</button><span></span><button data-step="1" aria-label="Next / Вперёд">→</button></div></div><div class="gallery-thumbnails" role="tablist"></div>';
     root.classList.add('screenshot-gallery');
     const stage=root.querySelector('.gallery-stage'),image=root.querySelector('.gallery-main'),thumbs=root.querySelector('.gallery-thumbnails');
-    let group=0,index=0,token=0,startX=0;
+    let index=0,token=0,startX=0;
     const label=item=>i18n[currentLang][item.label]||item.key;
-    const items=()=>groups[group].items;
-    function select(next){index=(next+items().length)%items().length;render()}
+    function select(next){index=(next+desktop.length)%desktop.length;render()}
     function render(){
-      const item=items()[index],src=currentLang==='en'?item.en:item.ru,myToken=++token;
+      const item=desktop[index],src=currentLang==='en'?item.en:item.ru,myToken=++token;
       const title=label(item),caption=i18n[currentLang][item.captionKey]||'';
       const loader=new Image();loader.onload=()=>{if(myToken!==token)return;image.src=src;image.alt=title;image.classList.remove('gallery-loading')};loader.onerror=()=>{if(myToken===token)image.classList.remove('gallery-loading')};image.classList.add('gallery-loading');loader.src=src;
       root.querySelector('.gallery-description strong').textContent=title;
       root.querySelector('.gallery-description p').textContent=caption;
-      root.querySelector('.gallery-controls span').textContent=`${String(index+1).padStart(2,'0')} / ${String(items().length).padStart(2,'0')}`;
-      root.querySelector('.gallery-categories').innerHTML=groups.length>1?groups.map((g,i)=>`<button type="button" aria-pressed="${i===group}" data-group="${i}">${g.name}</button>`).join(''):'';
-      root.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=Number(b.dataset.group);index=0;render()});
-      thumbs.replaceChildren();items().forEach((entry,i)=>{const b=document.createElement('button');b.type='button';b.className='gallery-thumb';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;const img=document.createElement('img');img.src=currentLang==='en'?entry.en:entry.ru;img.alt='';img.loading='lazy';const text=document.createElement('span');text.textContent=label(entry);b.append(img,text);b.onclick=()=>select(i);b.onkeydown=e=>{let n=i;if(e.key==='ArrowRight')n=i+1;else if(e.key==='ArrowLeft')n=i-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=items().length-1;else return;e.preventDefault();select(n);thumbs.children[index].focus()};thumbs.append(b)});
-      if(syncPoints)document.querySelectorAll('.server-point[data-point-target]').forEach(p=>{const active=p.dataset.pointTarget===item.key;p.classList.toggle('active',active);p.setAttribute('aria-current',String(active))});
+      root.querySelector('.gallery-controls span').textContent=`${String(index+1).padStart(2,'0')} / ${String(desktop.length).padStart(2,'0')}`;
+      thumbs.replaceChildren();desktop.forEach((entry,i)=>{const b=document.createElement('button');b.type='button';b.className='gallery-thumb';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;const img=document.createElement('img');img.src=currentLang==='en'?entry.en:entry.ru;img.alt='';img.loading='lazy';const text=document.createElement('span');text.textContent=label(entry);b.append(img,text);b.onclick=()=>select(i);b.onkeydown=e=>{let n=i;if(e.key==='ArrowRight')n=i+1;else if(e.key==='ArrowLeft')n=i-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=desktop.length-1;else return;e.preventDefault();select(n);thumbs.children[index].focus()};thumbs.append(b)});
     }
     root.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>select(index+Number(b.dataset.step)));
-    stage.onclick=()=>{const item=items()[index];dialog.querySelector('img').src=currentLang==='en'?item.en:item.ru;dialog.querySelector('img').alt=label(item);dialog.querySelector('p').textContent=i18n[currentLang][item.captionKey]||'';dialog.showModal()};
+    stage.onclick=()=>{const item=desktop[index];dialog.querySelector('img').src=currentLang==='en'?item.en:item.ru;dialog.querySelector('img').alt=label(item);dialog.querySelector('p').textContent=i18n[currentLang][item.captionKey]||'';dialog.showModal()};
     stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-startX;if(Math.abs(d)>50)select(index+(d<0?1:-1))},{passive:true});
-    if(syncPoints)document.querySelectorAll('.server-point[data-point-target]').forEach(p=>{const choose=()=>{const n=items().findIndex(x=>x.key===p.dataset.pointTarget);if(n>=0)select(n)};p.onclick=choose;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}}});
     refresh.push(render);render();
   }
-  mount(document.querySelector('.hero-visual .device-frame'),[{name:'Desktop',items:desktop},{name:'Server TUI',items:server}]);
-  mount(document.querySelector('.server-terminal-window'),[{name:'Server TUI',items:server}],true);
+  mount(document.querySelector('.hero-visual .device-frame'));
   window.refreshScreenshotGalleries=()=>refresh.forEach(fn=>fn());
 }

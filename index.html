@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta.title">AvariGate — Клиент и сервер для устойчивого к блокировкам интернета</title>
-  <meta name="description" data-i18n-content="meta.description" content="Мультиплатформенный клиент и серверный стек с поддержкой Mieru, Hysteria 2 и AmneziaWG. Защита от блокировок по протоколам, умный failover, раздельное туннелирование и нулевые привилегии интерфейса.">
-  <meta name="keywords" content="VPN, Mieru, Hysteria 2, AmneziaWG, WireGuard, DPI bypass, Censorship resistance, Rust, Tauri, Android Compose, avari-server-gate">
+  <title data-i18n="meta.title">AvariGate — мультиплатформенный VPN-клиент</title>
+  <meta name="description" data-i18n-content="meta.description" content="Мультиплатформенный VPN-клиент с поддержкой Mieru, Hysteria 2, AmneziaWG, WireGuard и VLESS. Умный failover, раздельное туннелирование и нулевые привилегии интерфейса.">
+  <meta name="keywords" content="VPN, Mieru, Hysteria 2, AmneziaWG, WireGuard, DPI bypass, Censorship resistance, Rust, Tauri, Android Compose, Linux desktop">
   
   <!-- OpenGraph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="AvariGate — Мультипротокольный VPN-стек">
-  <meta property="og:description" content="Mieru (mita 3.38), Hysteria 2 (QUIC Salamander) и AmneziaWG 3.1. Клиенты для macOS, Android и Linux Server с нулевыми привилегиями интерфейса.">
+  <meta property="og:title" content="AvariGate — Мультиплатформенный VPN-клиент">
+  <meta property="og:description" content="Mieru (mita 3.38), Hysteria 2 (QUIC Salamander) и AmneziaWG 3.1. Клиенты для macOS, Windows, Android и Linux с нулевыми привилегиями интерфейса.">
   <meta property="og:image" content="./assets/screenshots/desktop-connected.png">
   <meta name="theme-color" content="#060911">
   
@@ -34,7 +34,6 @@
       <nav class="nav-links" id="nav-links" aria-label="Main Navigation">
         <a href="#protocols" data-i18n="nav.protocols">Протоколы</a>
         <a href="#features" data-i18n="nav.features">Возможности</a>
-        <a href="#server" data-i18n="nav.server">Сервер</a>
         <a href="#themes" data-i18n="nav.themes">Темы</a>
         <a href="#downloads" data-i18n="nav.downloads">Скачать</a>
         <a href="#changelog" data-i18n="nav.changelog">Релизы</a>
@@ -58,7 +57,7 @@
         </a>
 
         <!-- Download CTA -->
-        <a href="#downloads" class="btn-primary-nav" id="nav-cta-btn">Скачать v1.1.5</a>
+        <a href="#downloads" class="btn-primary-nav" id="nav-cta-btn">Скачать v1.2.1</a>
 
         <!-- Mobile Menu Toggle -->
         <button class="mobile-menu-toggle" id="mobile-menu-btn" type="button" aria-label="Открыть навигационное меню" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria-label="aria.mobileMenu">
@@ -75,14 +74,13 @@
     <div class="mobile-drawer-links">
       <a href="#protocols" class="mobile-link" data-i18n="nav.protocols">Протоколы</a>
       <a href="#features" class="mobile-link" data-i18n="nav.features">Возможности</a>
-      <a href="#server" class="mobile-link" data-i18n="nav.server">Сервер</a>
       <a href="#themes" class="mobile-link" data-i18n="nav.themes">Темы</a>
       <a href="#downloads" class="mobile-link" data-i18n="nav.downloads">Скачать</a>
       <a href="#changelog" class="mobile-link" data-i18n="nav.changelog">Релизы</a>
       <a href="#faq" class="mobile-link" data-i18n="nav.faq">FAQ</a>
     </div>
     <div class="mobile-drawer-footer">
-      <a href="#downloads" class="btn-primary btn-block" id="mobile-drawer-cta">Скачать v1.1.5</a>
+      <a href="#downloads" class="btn-primary btn-block" id="mobile-drawer-cta">Скачать v1.2.1</a>
     </div>
   </div>
 
@@ -181,7 +179,6 @@
 
             <div class="preview-tabs demo-mode-switch" role="tablist" aria-label="Экраны приложения">
               <button type="button" class="preview-tab active" data-demo-mode="desktop" role="tab" aria-selected="true">Desktop</button>
-              <button type="button" class="preview-tab" data-demo-mode="tui" role="tab" aria-selected="false">Сервер TUI</button>
             </div>
 
             <div class="preview-screen-wrapper" id="preview-screen-wrapper" role="tabpanel" tabindex="0">
@@ -189,12 +186,6 @@
                 <div class="preview-img-container"><img src="./assets/screenshots/desktop-connected.png" alt="AvariGate Desktop — подключение" class="preview-img preview-img-active" id="preview-img" width="1024" height="640"><img src="./assets/screenshots/desktop-connected.png" alt="" class="preview-img preview-img-next" id="preview-img-next" width="1024" height="640" aria-hidden="true"></div>
                 <div class="demo-shot-tabs" role="tablist" aria-label="Экраны Desktop">
                   <button class="preview-tab active" data-target="connected" role="tab" aria-selected="true" data-i18n="hero.tabConnected">Подключение</button><button class="preview-tab" data-target="profiles" role="tab" aria-selected="false" data-i18n="hero.tabProfiles">Профили</button><button class="preview-tab" data-target="splittunnel" role="tab" aria-selected="false" data-i18n="hero.tabSplit">Сплит-туннель</button>
-                </div>
-              </div>
-              <div id="demo-tui" class="demo-shot-view" hidden>
-                <div class="preview-img-container"><img src="./assets/screenshots/server-tui-dashboard.png" alt="avari-server-gate TUI — дашборд" class="preview-img preview-img-active" id="tui-preview-img" width="800" height="480"><img src="./assets/screenshots/server-tui-dashboard.png" alt="" class="preview-img preview-img-next" id="tui-preview-img-next" width="800" height="480" aria-hidden="true"></div>
-                <div class="demo-shot-tabs" role="tablist" aria-label="Экраны Server TUI">
-                  <button class="preview-tab active" data-demo-tui="dashboard" role="tab" aria-selected="true">Дашборд</button><button class="preview-tab" data-demo-tui="wizard" role="tab" aria-selected="false">Мастер</button><button class="preview-tab" data-demo-tui="users" role="tab" aria-selected="false">Пользователи</button><button class="preview-tab" data-demo-tui="install" role="tab" aria-selected="false">Установка</button>
                 </div>
               </div>
               <div class="preview-caption" id="preview-caption" data-i18n="hero.captionConnected">Главный экран: статус защищённого туннеля, таймер сессии и мгновенное управление соединением.</div>
@@ -346,7 +337,7 @@
           <div class="section-tag" data-i18n="features.tag">Инженерия & Безопасность</div>
           <h2 class="section-title" data-i18n="features.title">Создан для непрерывной связи и строгой изоляции</h2>
           <p class="section-subtitle" data-i18n="features.subtitle">
-            Каждый уровень клиента и сервера спроектирован с упором на стабильность соединения и нулевое доверие к привилегиям графического интерфейса.
+            Каждый компонент клиента спроектирован с упором на стабильность соединения и ограничение привилегий.
           </p>
         </div>
 
@@ -422,7 +413,7 @@
             </div>
             <h3 data-i18n="features.qrTitle">Мгновенный QR-импорт</h3>
             <p data-i18n="features.qrDesc">
-              Серверный TUI генерирует ASCII QR-код прямо в вашем SSH-терминале. Сканируйте его встроенным сканером CameraX + ZXing в Android-клиенте за 1 секунду.
+              Сканируйте QR-код профиля встроенным сканером Android-клиента, чтобы импортировать настройки подключения.
             </p>
           </div>
 
@@ -437,122 +428,6 @@
             <p data-i18n="features.cleanupDesc">
               Никаких потерь интернет-соединения после закрытия: при отключении клиент корректно останавливает ядро и восстанавливает системные DNS и таблицу маршрутов.
             </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dedicated Server Suite Section: avari-server-gate -->
-    <section class="section server-section" id="server">
-      <div class="container">
-        <div class="section-header text-center">
-          <div class="section-tag" data-i18n="server.tag">Серверный стек</div>
-          <h2 class="section-title" data-i18n="server.title">Менеджер avari-server-gate: всё в одном бинарнике</h2>
-          <p class="section-subtitle" data-i18n="server.subtitle">
-            Никаких сложных зависимостей и хрупких скриптов. Статический Go-бинарник устанавливает systemd службу, разворачивает стек протоколов и предоставляет интерактивный TUI прямо в SSH-терминале.
-          </p>
-
-          <!-- Quick Server Command (Dedicated to Server Section) -->
-          <div class="server-quick-command server-section-command">
-            <div class="terminal-bar">
-              <span class="t-dot t-red" aria-hidden="true"></span>
-              <span class="t-dot t-yellow" aria-hidden="true"></span>
-              <span class="t-dot t-green" aria-hidden="true"></span>
-              <span class="terminal-title" data-i18n="server.serverTitle">Быстрая установка сервера (Ubuntu / Debian):</span>
-            </div>
-            <div class="command-box">
-              <div class="command-code-wrap">
-                <code id="quick-cmd-code">curl -fsSL -O https://github.com/OstKost/avari-gate/releases/download/v1.1.5/avari-server-gate-linux-amd64.tar.gz && tar -xzf avari-server-gate-linux-amd64.tar.gz && sudo ./avari-server-gate setup</code>
-              </div>
-              <button type="button" class="btn-copy" id="copy-quick-cmd" title="Копировать команду" data-i18n-title="aria.copyCommand" aria-label="Копировать команду в буфер обмена" data-i18n-aria-label="aria.copyCommand">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span class="copy-text" data-i18n="common.copy">Копировать</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="server-layout">
-          <div class="server-features-col">
-            <!-- Server Point 1 -->
-            <div class="server-point active" data-point-target="wizard" role="button" tabindex="0" aria-label="5-шаговый мастер настройки с проверкой diff" data-i18n-aria-label="aria.serverWizard">
-              <div class="point-num">01</div>
-              <div>
-                <h3 class="point-title" data-i18n="server.wizardTitle">5-шаговый мастер с проверкой diff</h3>
-                <p data-i18n="server.wizardDesc">
-                  Мастер настройки валидирует конфиг до применения. На 5-м шаге вы видите точный unified diff. При ошибке службы система автоматически откатывается на предыдущую ревизию.
-                </p>
-              </div>
-            </div>
-
-            <!-- Server Point 2 -->
-            <div class="server-point" data-point-target="users" role="button" tabindex="0" aria-label="Экспорт профилей с QR-кодом в терминале" data-i18n-aria-label="aria.serverUsers">
-              <div class="point-num">02</div>
-              <div>
-                <h3 class="point-title" data-i18n="server.qrExportTitle">Экспорт профилей с QR в терминале</h3>
-                <p data-i18n="server.qrExportDesc">
-                  Создавайте пользователей Mieru, Hysteria 2 и AmneziaWG в TUI. Конфигурация выводится в формате hy2://, wireguard .conf и в виде чистого ASCII QR прямо в окно терминала.
-                </p>
-              </div>
-            </div>
-
-            <!-- Server Point 3 -->
-            <div class="server-point" data-point-target="install" role="button" tabindex="0" aria-label="Вендоринг и проверка SHA-256" data-i18n-aria-label="aria.serverInstall">
-              <div class="point-num">03</div>
-              <div>
-                <h3 class="point-title" data-i18n="server.securityTitle">Вендоринг и проверка SHA-256</h3>
-                <p data-i18n="server.securityDesc">
-                  Скрипты установки AmneziaWG встроены в бинарник через //go:embed и проверяются по криптографическому SHA-256 хэшу перед запуском, устраняя сетевые риски.
-                </p>
-              </div>
-            </div>
-
-            <!-- Server Point 4 -->
-            <div class="server-point" data-point-target="dashboard" role="button" tabindex="0" aria-label="Дашборд состояния служб" data-i18n-aria-label="aria.serverDashboard">
-              <div class="point-num">04</div>
-              <div>
-                <h3 class="point-title" data-i18n="server.apiTitle">Дашборд состояния и REST API</h3>
-                <p data-i18n="server.apiDesc">
-                  Мониторинг портов и служб в реальном времени. Встроенный loopback REST API (доступен только локально через Bearer-токен) позволяет автоматизировать управление нодой.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Server Interactive TUI Viewer (Real Screenshots Only) -->
-          <div class="server-visual-col">
-            <div class="server-terminal-window">
-              <div class="terminal-nav-header">
-                <div class="window-controls" aria-hidden="true">
-                  <span class="win-circle close"></span>
-                  <span class="win-circle minimize"></span>
-                  <span class="win-circle maximize"></span>
-                </div>
-                <div class="tui-tab-bar" role="tablist" aria-label="Экраны консоли сервера" data-i18n-aria-label="aria.tuiScreens">
-                  <button type="button" class="tui-tab active" data-tui="wizard" data-i18n="server.tuiWizard" role="tab" aria-selected="true">Мастер</button>
-                  <button type="button" class="tui-tab" data-tui="dashboard" data-i18n="server.tuiDash" role="tab" aria-selected="false">Дашборд</button>
-                  <button type="button" class="tui-tab" data-tui="users" data-i18n="server.tuiUsers" role="tab" aria-selected="false">Пользователи</button>
-                  <button type="button" class="tui-tab" data-tui="install" data-i18n="server.tuiInstall" role="tab" aria-selected="false">Установка</button>
-                  <button type="button" class="tui-tab" data-tui="hysteria" data-i18n="server.tuiHysteria" role="tab" aria-selected="false">Hysteria 2</button>
-                </div>
-              </div>
-
-              <div class="server-screen-wrapper" id="server-screen-wrapper" role="tabpanel" tabindex="0">
-                <div class="server-img-container" id="server-img-container">
-                  <img src="./assets/screenshots/server-tui-wizard.png" alt="avari-server-gate TUI Setup Wizard" class="tui-img tui-img-active" id="tui-screen-img" width="800" height="480">
-                  <img src="./assets/screenshots/server-tui-wizard.png" alt="" class="tui-img tui-img-next" id="tui-screen-img-next" width="800" height="480" style="opacity: 0;" aria-hidden="true">
-                </div>
-                <div class="tui-caption-bar">
-                  <span class="tui-badge">SSH TUI</span>
-                  <span class="tui-caption-text" id="tui-caption" data-i18n="server.captionWizard">
-                    Пошаговый мастер настройки: автоматический выбор портов, протоколов и валидация перед сохранением.
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -673,10 +548,10 @@
               <h3 class="download-title">AvariGate macOS</h3>
               <span class="download-target">macOS 12+ (M1 / M2 / M3 / M4)</span>
               <div class="download-file-info">
-                <code id="file-macos-name">AvariGate_1.1.5_aarch64.dmg</code>
+                <code id="file-macos-name">AvariGate_1.2.1_aarch64.dmg</code>
                 <span class="file-size" id="file-macos-size">~29.0 МБ</span>
               </div>
-              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.1.5/AvariGate_1.1.5_aarch64.dmg" class="btn-primary btn-block" id="btn-download-macos">
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate_1.2.1_aarch64.dmg" class="btn-primary btn-block" id="btn-download-macos">
                 <span data-i18n="downloads.downloadDmgAvari">Скачать .DMG (macOS)</span>
               </a>
               <div class="download-secondary-link">
@@ -695,10 +570,10 @@
               <h3 class="download-title">AvariGate Windows</h3>
               <span class="download-target" data-i18n="downloads.windowsTarget">Windows 10 / 11 (64-bit)</span>
               <div class="download-file-info">
-                <code id="file-windows-name">AvariGate_1.1.5_x64-setup.exe</code>
+                <code id="file-windows-name">AvariGate_1.2.1_x64-setup.exe</code>
                 <span class="file-size" id="file-windows-size">~21.2 МБ</span>
               </div>
-              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.1.5/AvariGate_1.1.5_x64-setup.exe" class="btn-primary btn-block" id="btn-download-windows">
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate_1.2.1_x64-setup.exe" class="btn-primary btn-block" id="btn-download-windows">
                 <span data-i18n="downloads.downloadExeWindows">Скачать .EXE (Windows)</span>
               </a>
               <div class="download-secondary-link">
@@ -717,10 +592,10 @@
               <h3 class="download-title">AvariGate Android</h3>
               <span class="download-target">Android 8+ (arm64-v8a & x86_64)</span>
               <div class="download-file-info">
-                <code id="file-android-name">AvariGate-1.1.5-android.apk</code>
+                <code id="file-android-name">AvariGate-1.2.1-android.apk</code>
                 <span class="file-size" id="file-android-size">~143 МБ</span>
               </div>
-              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.1.5/AvariGate-1.1.5-android.apk" class="btn-primary btn-block" id="btn-download-android">
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate-1.2.1-android.apk" class="btn-primary btn-block" id="btn-download-android">
                 <span id="btn-download-android-label" data-i18n="downloads.downloadApkAvari">Скачать .APK (Android)</span>
               </a>
               <div class="download-secondary-link">
@@ -740,71 +615,12 @@
               </div>
               <h3 class="download-title" data-i18n="downloads.linuxPackagesTitle">Пакеты Linux GUI</h3>
               <span class="download-target">Ubuntu, Debian (.deb) & Arch (.pkg.tar.zst)</span>
-              <div class="download-file-info">
-                <code>.deb / .pkg.tar.zst</code>
-                <span class="file-size">~15–19 МБ</span>
-              </div>
-              <a href="https://github.com/OstKost/avari-gate/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-block">
-                <span data-i18n="downloads.viewLinuxPackages">Смотреть пакеты в Releases</span>
-              </a>
+              <div class="download-file-info"><code id="file-ubuntu-name">AvariGate_1.2.1_amd64_ubuntu.deb</code></div>
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate_1.2.1_amd64_ubuntu.deb" class="btn-secondary btn-block" id="btn-download-ubuntu">Ubuntu .deb</a>
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate_1.2.1_amd64_debian.deb" class="btn-secondary btn-block" id="btn-download-debian">Debian .deb</a>
+              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/AvariGate-1.2.1-1-x86_64.pkg.tar.zst" class="btn-secondary btn-block" id="btn-download-arch">Arch .pkg.tar.zst</a>
               <div class="download-secondary-link">
                 <span class="subtle-note" data-i18n="downloads.linuxPackagesNote">Стабильные сборки desktop для Linux</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Server Stack Group (Separated from Client Downloads) -->
-        <div class="downloads-group server-downloads-group">
-          <div class="downloads-group-header">
-            <div>
-              <h3 class="downloads-group-title" data-i18n="downloads.serverGroupTitle">Серверный стек</h3>
-              <p class="downloads-group-subtitle" data-i18n="downloads.serverGroupSubtitle">Статический бинарник для развёртывания узлов Mieru, Hysteria 2 и AmneziaWG</p>
-            </div>
-            <span class="downloads-group-badge badge-server" data-i18n="downloads.serverGroupBadge">Linux Service & TUI CLI</span>
-          </div>
-
-          <div class="server-download-row">
-            <!-- Linux Server Card -->
-            <div class="download-card server-card-featured" id="card-server">
-              <div class="download-badge badge-server-pill" data-i18n="downloads.serverBadge">Linux Server</div>
-              <div class="download-icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                </svg>
-              </div>
-              <h3 class="download-title">avari-server-gate Server</h3>
-              <span class="download-target">Ubuntu 24.04 / Debian 13 (x86_64)</span>
-              <div class="download-file-info">
-                <code id="file-server-name">avari-server-gate-linux-amd64.tar.gz</code>
-                <span class="file-size" id="file-server-size">~5.7 МБ</span>
-              </div>
-              <a href="https://github.com/OstKost/avari-gate/releases/download/v1.1.5/avari-server-gate-linux-amd64.tar.gz" class="btn-primary btn-block btn-server-download" id="btn-download-server">
-                <span data-i18n="downloads.downloadServer">Скачать бинарник сервера</span>
-              </a>
-              <div class="download-secondary-link">
-                <span class="subtle-note" data-i18n="downloads.serverNote">Включает TUI, REST API daemon и systemd unit</span>
-              </div>
-            </div>
-
-            <!-- Server Quick Info Box -->
-            <div class="server-quick-start-box">
-              <div class="quick-start-header">
-                <span class="quick-start-title" data-i18n="downloads.serverQuickTitle">Быстрый запуск на сервере (SSH):</span>
-                <span class="quick-start-tag">Ubuntu 24.04 / Debian 13</span>
-              </div>
-              <div class="quick-start-code-wrap">
-                <code class="quick-start-code" id="server-install-cmd">tar -xzf avari-server-gate-linux-amd64.tar.gz && sudo ./avari-server-gate setup</code>
-                <button type="button" class="btn-copy-code" id="copy-server-cmd" aria-label="Скопировать команду запуска" data-copy-target="server-install-cmd" data-i18n="common.copy" data-i18n-aria-label="aria.copyServerCommand">Копировать</button>
-              </div>
-              <p class="quick-start-desc" data-i18n="downloads.serverQuickDesc">
-                Автоматически настроит systemd, валидирует порты и выведет QR-код для моментального импорта в клиент.
-              </p>
-              <div class="server-anchor-link-wrap">
-                <a href="#server" class="link-to-server-tui" data-i18n="downloads.learnMoreServer">Подробнее о возможностях avari-server-gate →</a>
               </div>
             </div>
           </div>
@@ -823,7 +639,7 @@
                 <strong>Android 8+ (ARM64 & x86_64)</strong>: <span class="status-pill status-ready" data-i18n="status.ready">Готово</span> <span data-i18n="downloads.statusAndroid">Подтверждено туннелирование TCP Mieru и WireGuard/AWG.</span>
               </li>
               <li>
-                <strong>Linux Server (Ubuntu / Debian x86_64)</strong>: <span class="status-pill status-ready" data-i18n="status.ready">Готово</span> <span data-i18n="downloads.statusLinux">Принят под systemd, безопасный вендоринг AWG.</span>
+                <strong>Linux Desktop (Ubuntu / Debian / Arch x86_64)</strong>: <span class="status-pill status-ready" data-i18n="status.ready">Готово</span> <span data-i18n="downloads.statusLinux">Пакеты GUI-клиента для Ubuntu, Debian и Arch Linux.</span>
               </li>
               <li>
                 <strong>Windows Desktop (10/11 64-bit)</strong>: <span class="status-pill status-ready" data-i18n="status.ready">Готово</span> <span data-i18n="downloads.statusWindows">Официальный 64-битный NSIS-установщик со службой AvariGateHelper, защитой от DNS-утечек и автообновлением.</span>
@@ -838,13 +654,9 @@
         <!-- SHA-256 Verification Box (AvariGate Verified Assets) -->
         <div class="sha256-box">
           <div class="sha256-header">
-            <span class="sha256-title" id="sha256-title">Контрольные суммы SHA-256 (Релиз v1.1.5):</span>
-            <button type="button" class="btn-copy-sha" id="copy-sha-btn" data-i18n="common.copyAll" aria-label="Копировать все хэши SHA-256" data-i18n-aria-label="aria.copySha">Копировать всё</button>
+            <span class="sha256-title" id="sha256-title">Контрольные суммы SHA-256 (Релиз v1.2.1):</span>
+            <a class="btn-copy-sha" id="btn-download-checksums" href="https://github.com/OstKost/avari-gate/releases/download/v1.2.1/SHA256SUMS">Скачать SHA256SUMS</a>
           </div>
-          <pre class="sha256-code" id="sha256-content">e0f78bbdce2311f26bed4d6c3c83a72c5dc02797c428abc63b7ccccabebbfbf0  AvariGate_1.1.5_aarch64.dmg
-73c996dae85ded47be878c720291c5c514811d3060df096de15bc0cd332c4101  AvariGate_1.1.5_x64-setup.exe
-a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.5-android.apk
-64a63cbbaca274bae276ecc7d3fb9845dd7300832e2392c0bd9e2b9bd95fd12f  avari-server-gate-linux-amd64.tar.gz</pre>
           <div class="sha256-footer">
             <span data-i18n="downloads.shaCheckCmd">Проверка в терминале:</span> <code>sha256sum -c SHA256SUMS</code>
             <div class="sha256-scope" id="sha256-scope"></div>
@@ -865,6 +677,21 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
         </div>
 
         <div class="timeline" lang="ru">
+          <!-- Release v1.5.0 -->
+          <div class="timeline-item" id="changelog-v1-5-0" hidden>
+            <div class="timeline-badge" aria-hidden="true">v1.5.0</div>
+            <div class="timeline-card">
+              <div class="timeline-header">
+                <h3 class="timeline-title">v1.5.0 — Linux desktop и улучшения профилей</h3>
+                <span class="timeline-date">3 декабря 2026</span>
+              </div>
+              <ul class="timeline-list">
+                <li>Добавлены desktop-пакеты для Ubuntu, Debian и Arch Linux.</li>
+                <li>На desktop и Android улучшены импорт, просмотр и редактирование профилей; страна сервера определяется офлайн по локальной базе.</li>
+                <li>Добавлена добровольная диагностика с согласием пользователя и улучшено восстановление сетевых настроек Windows.</li>
+              </ul>
+            </div>
+          </div>
           <!-- Release v1.1.5 -->
           <div class="timeline-item">
             <div class="timeline-badge" aria-hidden="true">v1.1.5</div>
@@ -1338,7 +1165,7 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
             </button>
             <div class="faq-answer">
               <p data-i18n="faq.a3">
-                Нет. Приложение и сервер не содержат телеметрии, трекеров и аналитики. Исходный код открыт на GitHub в публичном репозитории OstKost/avari-gate, где вы можете самостоятельно убедиться в чистоте кода.
+                Нет фоновой телеметрии и трекеров. Отправка диагностического отчёта доступна только по явному согласию пользователя.
               </p>
             </div>
           </div>
@@ -1359,12 +1186,12 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
           <!-- FAQ 5 -->
           <div class="faq-item">
             <button type="button" class="faq-question" aria-expanded="false">
-              <span data-i18n="faq.q5">Могу ли я развернуть сервер на собственном VPS?</span>
+              <span data-i18n="faq.q5">Как добавить профиль своего VPN-сервера?</span>
               <span class="faq-chevron" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer">
               <p data-i18n="faq.a5">
-                Да, именно для этого создан avari-server-gate! Достаточно арендовать любой виртуальный сервер на Ubuntu 24.04 LTS или Debian 13, скачать архив утилиты и выполнить «sudo ./avari-server-gate setup». Пошаговый мастер проведёт вас через настройку за пару минут, проверит diff конфига и покажет QR-код для моментального подключения с телефона или ноутбука.
+                Импортируйте ссылку подключения, QR-код или конфигурационный файл на странице профилей. AvariGate поддерживает Mieru, Hysteria 2, AmneziaWG, WireGuard и VLESS.
               </p>
             </div>
           </div>
@@ -1390,10 +1217,10 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
       <div class="container text-center">
         <h2 class="cta-banner-title" data-i18n="cta.title">Готовы вернуть себе свободный интернет?</h2>
         <p class="cta-banner-subtitle" data-i18n="cta.subtitle">
-          Скачайте AvariGate прямо сейчас или разверните собственный сервер avari-server-gate за пару минут.
+          Скачайте AvariGate для macOS, Windows, Android или Linux.
         </p>
         <div class="cta-banner-actions">
-          <a href="#downloads" class="btn-primary btn-lg" id="bottom-cta-download">Скачать v1.1.5</a>
+          <a href="#downloads" class="btn-primary btn-lg" id="bottom-cta-download">Скачать v1.2.1</a>
           <a href="https://github.com/OstKost/avari-gate/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-lg" data-i18n="hero.releasesBtn">GitHub Releases</a>
         </div>
       </div>
@@ -1410,7 +1237,7 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
           <span class="footer-title">AvariGate</span>
         </div>
         <p class="footer-desc" data-i18n="footer.desc">
-          Мультипротокольный клиент и серверный стек для устойчивой связи в условиях сетевых ограничений.
+          Мультиплатформенный VPN-клиент для устойчивой связи в условиях сетевых ограничений.
         </p>
         <div class="footer-license">
           <span data-i18n="footer.license">Лицензия:</span> <a href="https://github.com/OstKost/avari-gate/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0</a>
@@ -1421,7 +1248,6 @@ a501355fc2c973b1ec28d98d1a7481d698b1c81ce7509479eb15669573926b12  AvariGate-1.1.
         <h3 class="footer-col-title" data-i18n="footer.colNav">Навигация</h3>
         <a href="#protocols" data-i18n="nav.protocols">Протоколы</a>
         <a href="#features" data-i18n="nav.features">Возможности</a>
-        <a href="#server" data-i18n="nav.server">Сервер avari-server-gate</a>
         <a href="#themes" data-i18n="nav.themes">Темы оформления</a>
         <a href="#downloads" data-i18n="nav.downloads">Скачать</a>
         <a href="#changelog" data-i18n="nav.changelog">История релизов</a>

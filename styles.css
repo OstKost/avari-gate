@@ -1972,6 +1972,10 @@ button:focus-visible,
   gap: 24px;
 }
 
+.timeline-item[hidden] {
+  display: none;
+}
+
 .timeline-badge {
   font-family: var(--font-mono);
   font-size: 13px;
