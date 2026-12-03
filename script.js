@@ -14,8 +14,8 @@
 // 1. Dynamic Release & Version State
 // ==========================================================================
 
-let currentVersion = "v1.2.1";
-let checksumVersion = "v1.2.1";
+let currentVersion = "v1.5.0";
+let checksumVersion = "v1.5.0";
 let hasAndroidDirectAsset = false;
 let currentLang = "ru";
 
@@ -991,8 +991,6 @@ async function fetchLatestRelease() {
       checksumsLink.href = checksums.browser_download_url;
       updateVersionElements();
     }
-    const changelog = document.getElementById("changelog-v1-5-0");
-    if (changelog && data.tag_name === "v1.5.0") changelog.hidden = false;
 
     // Windows Setup EXE (AvariGate x64)
     const winAsset = assets.find((a) => a.name.includes("AvariGate") && a.name.endsWith(".exe"));
