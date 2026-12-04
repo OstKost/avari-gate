@@ -5,6 +5,10 @@
 🌐 **Официальный сайт и загрузка:** [https://ostkost.github.io/avari-gate/](https://ostkost.github.io/avari-gate/)  
 📦 **Все публичные релизы:** [GitHub Releases](https://github.com/OstKost/avari-gate/releases)
 
+## Лендинг
+
+GitHub Pages публикует `index.html`, `css/`, `js/` и `assets/` из корня ветки `main`. Для локального предпросмотра запустите `python3 -m http.server 8765` в корне этого репозитория и откройте <http://localhost:8765/>.
+
 ---
 
 ## О проекте

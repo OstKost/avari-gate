@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Responsive Adaptability & Overflow Prevention
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .nav-links {
+    display: none;
+  }
+  .btn-primary-nav, .btn-github {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .downloads-grid,
+  .client-downloads-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .server-download-row {
+    grid-template-columns: 1fr;
+  }
+  .server-layout {
+    grid-template-columns: 1fr;
+  }
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .arch-diagram {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .arch-arrow {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 10px 0;
+  }
+  .packet-track {
+    width: 24px;
+    height: 48px;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .packet-line {
+    left: 50%;
+    margin-left: -1px;
+    top: 0;
+    bottom: 14px;
+    width: 2px;
+    height: auto;
+    right: auto;
+    background: linear-gradient(180deg, rgba(6, 182, 212, 0.15) 0%, rgba(6, 182, 212, 0.7) 100%);
+  }
+  .packet-dot {
+    top: 0;
+    left: 50%;
+    margin-left: -3px;
+    margin-top: 0;
+    animation-name: packet-travel-vertical;
+  }
+  .arrow-head {
+    transform: rotate(90deg);
+  }
+  @keyframes packet-travel-vertical {
+    0% { top: 0%; opacity: 0; transform: scale(0.6); }
+    15% { opacity: 1; transform: scale(1); }
+    85% { opacity: 1; transform: scale(1); }
+    100% { top: calc(100% - 18px); opacity: 0; transform: scale(0.6); }
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+  .btn-primary-nav, .btn-github {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .protocols-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  .theme-display-card {
+    grid-template-columns: 1fr;
+  }
+  .platform-list {
+    grid-template-columns: 1fr;
+  }
+  .server-features-col,
+  .server-visual-col,
+  .server-point,
+  .server-terminal-window {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .terminal-nav-header {
+    overflow-x: auto;
+  }
+  .tui-tab-bar {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .preview-tabs {
+    justify-content: flex-start;
+  }
+  .hero-title {
+    font-size: 38px;
+  }
+  .hero-description {
+    font-size: 17px;
+  }
+  .section-title {
+    font-size: 28px;
+  }
+  .cta-banner-title {
+    font-size: 28px;
+  }
+  .command-code-wrap {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 580px) {
+  .container {
+    padding: 0 16px;
+  }
+  .downloads-grid,
+  .client-downloads-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-sphere-badge {
+    max-width: 100%;
+    gap: 10px;
+    padding: 6px 12px;
+  }
+  .hero-sphere-media-wrap {
+    --hero-sphere-size: 96px;
+  }
+  .hero-ripple {
+    width: 72px;
+    height: 72px;
+  }
+  .hero-sphere-sub {
+    display: none;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  #hero-download-btn,
+  .hero-cta-group .btn-secondary {
+    width: 100%;
+  }
+  .quick-start-code {
+    padding-right: 0;
+    margin-bottom: 8px;
+  }
+  .quick-start-code-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .btn-copy-code {
+    position: static;
+    transform: none;
+    margin-top: 6px;
+    align-self: flex-start;
+  }
+  .theme-buttons-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .timeline-item {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-title {
+    font-size: 28px;
+  }
+  .hero-description {
+    font-size: 15px;
+  }
+  .window-header {
+    padding: 10px 12px;
+  }
+  .window-title {
+    max-width: 140px;
+    font-size: 11px;
+  }
+  .preview-tab {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .command-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .command-code-wrap {
+    max-width: 100%;
+    margin-bottom: 8px;
+  }
+  .server-point {
+    padding: 14px;
+    gap: 12px;
+  }
+  .point-title {
+    font-size: 15px;
+  }
+  .sha256-box {
+    padding: 14px;
+  }
+  .sha256-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+/* ==========================================================================
+   Strict Reduced Motion Compliance
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .live-pulse,
+  .hero-ripple,
+  .packet-dot {
+    animation: none !important;
+  }
+
+  .hero-ripple {
+    opacity: 0 !important;
+  }
+
+  .packet-dot {
+    display: none !important;
+  }
+
+  #hero-download-btn::before {
+    display: none !important;
+  }
+
+  #hero-download-btn:hover .btn-icon-wrap {
+    transform: none !important;
+  }
+
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .protocol-card:hover,
+  .feature-card:hover,
+  .download-card:hover,
+  .btn-toggle-changelog:hover {
+    transform: none !important;
+  }
+}
+
+
+/* Very narrow phones: keep protocol header/card inside the viewport */
+@media (max-width: 360px) {
+  .protocol-card {
+    padding: 24px 18px;
+  }
+  .protocol-header {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .protocol-meta {
+    min-width: 0;
+  }
+}
