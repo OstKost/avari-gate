@@ -30,23 +30,19 @@ GitHub Pages публикует `index.html`, `css/`, `js/` и `assets/` из к
 
 ---
 
-## Загрузка последнего релиза (v1.0.0)
+## Загрузка последнего релиза (v1.8.1)
 
 | Платформа | Файл | Описание |
 |---|---|---|
-| **macOS (Apple Silicon)** | [AvariGate_1.0.0_aarch64.dmg](https://github.com/OstKost/avari-gate/releases/download/v1.0.0/AvariGate_1.0.0_aarch64.dmg) | Официальная сборка macOS (M1–M4) |
-| **Windows 10 / 11** | [AvariGate_1.0.0_x64-setup.exe](https://github.com/OstKost/avari-gate/releases/download/v1.0.0/AvariGate_1.0.0_x64-setup.exe) | Установщик Windows (64-bit) |
-| **Android 8.0+** | [AvariGate-1.0.0-android.apk](https://github.com/OstKost/avari-gate/releases/download/v1.0.0/AvariGate-1.0.0-android.apk) | APK-пакет для Android |
-| **Linux-сервер (x86_64)** | [AvariGate-admin-linux-amd64.tar.gz](https://github.com/OstKost/avari-gate/releases/download/v1.0.0/AvariGate-admin-linux-amd64.tar.gz) | Утилита `mieru-admin` (TUI + сервис) |
-| **Хеши всех файлов** | [SHA256SUMS](https://github.com/OstKost/avari-gate/releases/download/v1.0.0/SHA256SUMS) | Проверка целостности сборок |
+| **macOS (Apple Silicon)** | [AvariGate-1.8.1-macos-arm64.dmg](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-macos-arm64.dmg) | Официальная сборка macOS (M1–M4) |
+| **Windows 10 / 11** | [AvariGate-1.8.1-windows-x64-setup.exe](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-windows-x64-setup.exe) | Установщик Windows (64-bit) |
+| **Ubuntu 24.04** | [AvariGate-1.8.1-linux-ubuntu-24.04-amd64.deb](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-linux-ubuntu-24.04-amd64.deb) | Пакет для Ubuntu 24.04 LTS (x86_64) |
+| **Debian 13** | [AvariGate-1.8.1-linux-debian-13-amd64.deb](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-linux-debian-13-amd64.deb) | Пакет для Debian 13 (x86_64) |
+| **Arch Linux** | [AvariGate-1.8.1-linux-arch-x86_64.pkg.tar.zst](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-linux-arch-x86_64.pkg.tar.zst) | Пакет для Arch Linux (x86_64) |
+| **Android 8.0+** | [AvariGate-1.8.1-android-universal.apk](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/AvariGate-1.8.1-android-universal.apk) | APK-пакет для Android (ARM64 и x86_64) |
+| **Хеши всех файлов** | [SHA256SUMS](https://github.com/OstKost/avari-gate/releases/download/v1.8.1/SHA256SUMS) | Проверка целостности сборок |
 
-### Быстрая установка сервера (Ubuntu / Debian):
-
-```bash
-curl -fsSL -O https://github.com/OstKost/avari-gate/releases/download/v1.0.0/AvariGate-admin-linux-amd64.tar.gz && \
-tar -xzf AvariGate-admin-linux-amd64.tar.gz && \
-sudo ./mieru-admin setup
-```
+Серверный менеджер выпускается отдельно и не входит в клиентские пакеты.
 
 ---
 
