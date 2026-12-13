@@ -1,6 +1,6 @@
 export const state = {
-  currentVersion: "v1.8.0",
-  checksumVersion: "v1.8.0",
+  currentVersion: "v1.9.0",
+  checksumVersion: "v1.9.0",
   hasAndroidDirectAsset: false,
   currentLang: "ru",
   userDetectedPlatform: null,

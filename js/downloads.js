@@ -103,9 +103,9 @@ async function fetchLatestRelease(state) {
 
     // Retain links to the last known package when a release omits that format.
     const linuxAssets = [
-      ["ubuntu", "_amd64_ubuntu.deb"],
-      ["debian", "_amd64_debian.deb"],
-      ["arch", "-x86_64.pkg.tar.zst"],
+      ["ubuntu", "-linux-ubuntu-24.04-amd64.deb"],
+      ["debian", "-linux-debian-13-amd64.deb"],
+      ["arch", "-linux-arch-x86_64.pkg.tar.zst"],
     ];
     for (const [platform, suffix] of linuxAssets) {
       const asset = assets.find((a) => a.name.startsWith("AvariGate") && a.name.endsWith(suffix));
